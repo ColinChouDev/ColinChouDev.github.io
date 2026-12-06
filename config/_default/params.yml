@@ -65,6 +65,7 @@ firework:
   enable: false
 injector:
   head_end: '<link rel="stylesheet" href="/css/colin-blog.css">'
+  body_end: '<script src="/js/mobile-nav.js" defer></script>'
 pjax:
   enable: true
 pangu:

@@ -1,0 +1,21 @@
+{{- $isPost := in .Site.Params.mainSections .Type -}}
+{{- $showTOC := and $isPost (ne .Params.toc false) (or (eq .Params.toc true) (ne .Site.Params.toc false)) -}}
+<dialog id="mobile-nav" aria-label="{{ i18n "mobile_navigation" }}">
+  <div class="mobile-nav-heading">
+    <span>{{ i18n "mobile_navigation" }}</span>
+    <form method="dialog">
+      <button type="submit" autofocus>{{ i18n "mobile_navigation_close" }}</button>
+    </form>
+  </div>
+  <div class="sidebar-wrap">
+    {{- if $isPost -}}
+      {{- partial "sidebar/menu.html" . -}}
+    {{- end -}}
+    {{- if $showTOC -}}
+      <div class="sidebar-toc-sidebar">
+        {{- partial "sidebar/tocBar.html" . -}}
+      </div>
+    {{- end -}}
+    {{- partial "sidebar/commonBar.html" (dict "ctx" . "mobile" true "hideMenu" $isPost) -}}
+  </div>
+</dialog>

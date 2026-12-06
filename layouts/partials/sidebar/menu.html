@@ -1,0 +1,30 @@
+{{- $params := .Site.Params -}}
+<div class="sidebar-menu">
+  {{- range $params.menu -}}
+    <div class="sidebar-menu-link-wrap">
+      <a
+        class="sidebar-menu-link-dummy"
+        href="{{ .url | relLangURL }}"
+        aria-label="{{ i18n .name }}"
+      ></a>
+      {{- if ne .icon false -}}
+        <div class='sidebar-menu-icon icon {{ if or (and (eq .icon "e62b") ($params.icon_font)) (and (eq .icon "f6ad") (not $params.icon_font)) (not .icon) }}rotate{{ end }}'>
+          {{- if .icon -}}
+            {{- if and (strings.Contains .icon ".") (strings.Contains .icon "/") -}}
+              <img src="{{ .icon | relURL }}" alt="{{ .name }} icon" class="" style="height: 1em;">
+            {{- else -}}
+              &#x{{- .icon -}};
+            {{- end -}}
+          {{- else -}}
+            {{- if $params.icon_font -}}
+              &#xe62b;
+            {{- else -}}
+              &#xf6ad;
+            {{- end -}}
+          {{- end -}}
+        </div>
+      {{- end -}}
+      <div class="sidebar-menu-link">{{ i18n .name }}</div>
+    </div>
+  {{- end -}}
+</div>
