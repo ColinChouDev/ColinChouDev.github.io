@@ -2,3 +2,6 @@ archive_a: Archives
 tagcloud: 标签
 mobile_navigation: 站点菜单
 mobile_navigation_close: 关闭
+
+rss:
+  author: '作者：{{ .name }}{{ with .email }}（{{ . }}）{{ end }}'

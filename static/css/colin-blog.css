@@ -49,6 +49,17 @@ html {
   outline-offset: -4px;
 }
 
+body:not(:has(#i18n-nav)) #lang-tooltip {
+  display: none;
+}
+
+.code-copy:focus-visible,
+.code-expand:focus-visible,
+.sidebar-top:focus-visible {
+  outline: 2px solid var(--red-2);
+  outline-offset: 2px;
+}
+
 #colin-mobile-nav-toggle {
   display: none;
   width: 44px;

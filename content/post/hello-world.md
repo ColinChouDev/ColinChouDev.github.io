@@ -9,7 +9,6 @@ tags:
   - 博客
 categories:
   - 随笔
-cover: "/images/banner-colin.jpg"
 toc: true
 math: false
 mermaid: false

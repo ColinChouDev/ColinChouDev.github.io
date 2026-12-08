@@ -23,8 +23,12 @@ sidebar_description: "I want to get really rich"
 subtitle:
   text: "Code & Life"
 banner: "images/banner-colin.jpg"
+banner_srcset:
+  enable: true
+  srcset:
+    - src: "images/banner-colin-mobile.webp"
+      media: "(max-width: 767px)"
 avatar: "avatar.jpg"
-cover: "/images/banner-colin.jpg"
 excerpt_link: 阅读全文
 
 footer:
@@ -65,7 +69,9 @@ firework:
   enable: false
 injector:
   head_end: '<link rel="stylesheet" href="/css/colin-blog.css">'
-  body_end: '<script src="/js/mobile-nav.js" defer></script>'
+  body_end: |
+    <script src="/js/mobile-nav.js" defer></script>
+    <script src="/js/keyboard-controls.js" defer></script>
 pjax:
   enable: true
 pangu:
