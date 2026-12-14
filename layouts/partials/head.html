@@ -44,7 +44,9 @@
 {{- with .OutputFormats.Get "rss" }}
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}
-<link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}">
+{{- $iconVersion := readFile "static/favicon.svg" | sha256 | first 12 }}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}?v={{ $iconVersion }}" type="image/x-icon">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}?v={{ $iconVersion }}" type="image/svg+xml" sizes="any">
 <link rel="preload" href="/fonts/jetbrains-mono/latin-normal.woff2" as="font" type="font/woff2" crossorigin>
 {{- partialCached "head/analytics.html" . -}}
 {{- partialCached "head/config.html" . -}}
