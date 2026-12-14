@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="在终端启动 Hugo 博客">
+  <defs>
+    <radialGradient id="sky" cx="65%" cy="85%" r="90%">
+      <stop stop-color="#28549b"/>
+      <stop offset=".65" stop-color="#122955"/>
+      <stop offset="1" stop-color="#081328"/>
+    </radialGradient>
+    <linearGradient id="frame" x2=".85" y2="1">
+      <stop stop-color="#a0ceff"/>
+      <stop offset="1" stop-color="#427bc8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.2" fill="#90bcff" opacity=".25"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v450H0z"/>
+  <path fill="url(#grid)" d="M0 0h800v450H0z"/>
+  <g fill="none" stroke="#72adff" opacity=".38" transform="rotate(-17 400 225)">
+    <ellipse cx="400" cy="225" rx="375" ry="122"/>
+    <ellipse cx="400" cy="225" rx="405" ry="147"/>
+    <circle cx="25" cy="225" r="7" fill="#c2e3ff"/>
+    <circle cx="775" cy="225" r="5" fill="#c2e3ff"/>
+  </g>
+  <rect x="160" y="116" width="480" height="252" rx="20" fill="#061532" opacity=".55"/>
+  <rect x="160" y="99" width="480" height="252" rx="20" fill="#0a162b" stroke="url(#frame)" stroke-width="2"/>
+  <path stroke="#2b466c" stroke-width="2" d="M160 151h480"/>
+  <g fill="#617caa">
+    <circle cx="193" cy="125" r="6"/><circle cx="214" cy="125" r="6"/><circle cx="235" cy="125" r="6"/>
+  </g>
+  <g font-family="Menlo, Consolas, monospace">
+    <text x="400" y="132" text-anchor="middle" fill="#99b8e3" font-size="19">~/blog</text>
+    <text x="202" y="221" fill="#e8f3ff" font-size="37"><tspan fill="#63caff">$</tspan> hugo server</text>
+    <text x="230" y="284" fill="#8ab9ff" font-size="28">localhost:1313</text>
+  </g>
+  <circle cx="210" cy="275" r="7" fill="#67dfc4"/>
+  <path fill="#cee6ff" d="m687 72 4 16 16 4-16 4-4 16-4-16-16-4 16-4zm-580 242 3 12 12 3-12 3-3 12-3-12-12-3 12-3z"/>
+</svg>
