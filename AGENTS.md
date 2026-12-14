@@ -12,7 +12,7 @@
 - 发布分支：`gh-pages`，由 GitHub Actions 自动生成；不要手工编辑。
 - 托管平台：GitHub Pages，不需要单独服务器。
 - 域名在腾讯云 DNSPod 管理，`blog.colinchou.top` 指向 GitHub Pages。
-- 截至 2026-08-13，第一版已经完成上线验收，可以视为稳定版本。
+- 站点已上线，按稳定版本维护。本文最近核对日期为 2026-12-15。
 
 ## 2. 用户已经确认的产品决定
 
@@ -27,7 +27,7 @@
 - 侧栏姓名下方宣言：`I want to get really rich`。
 - 不在首页横幅显示上述侧栏宣言。
 - 加载动画保留，但禁止显示“正在建立链接……”等文字提示。
-- Favicon 使用当前 `static/favicon.ico`，不要恢复主题默认图标。
+- Favicon 采用「行间注释」图案，两条蓝色斜杠加一个橙色圆点。以 `static/favicon.svg` 为源图，同步维护多尺寸 `static/favicon.ico`，不要恢复主题默认图标。
 
 ### 导航与侧栏
 
@@ -46,8 +46,9 @@
 - 作者：`Colin`。
 - GitHub：<https://github.com/ColinChouDev>。
 - 邮箱：`colinchoudev@gmail.com`。
-- 头像：`static/avatar/avatar.jpg`。
-- 当前默认横幅和文章封面：`static/images/banner-colin.jpg`。
+- 头像优先加载 `static/avatar/avatar.webp`，友链和回退使用同目录的 `avatar.jpg`。换头像时同步更新两份文件。
+- 默认横幅和封面使用 `static/images/` 下的 `banner-colin.webp` 和 `banner-colin-mobile.webp`。分享和回退使用 `banner-colin.jpg`。
+- 首页文章卡片依次选用 `thumbnail`、`cover`、默认横幅。只换卡片图片时用 `thumbnail`，文章横幅和分享图可用 `cover`。
 - About 页面已重写为自然、简洁的中文自我介绍，不要恢复旧版或模板示例。
 - 友链页本站信息：
   - name: `Colin Blog`
@@ -63,26 +64,27 @@
 - 页脚访问统计使用主题默认的“不蒜子”2.3。
 - 正式域名的 PV/UV 可作为趣味性趋势参考，不代表精确真人数量。
 - `localhost:1313` 下不蒜子可能显示八千万级共享/错误数字，这不是线上站点数据。
-- 线上曾实测约为 PV 45、UV 25；数字会随访问变化，不能把这个值写死。
 - 用户目前没有要求修改统计实现。若以后优化，优先建议只在正式域名显示，或换成拥有后台/明细的统计工具；不要擅自改动。
 
 ## 3. 重要文件
 
-- `hugo.toml`：站点基础配置、正式域名、语言与输出格式。
+- `hugo.toml`：站点基础配置、正式域名、语言和主题资源挂载。调整本地托管的库时，同步核对 `layouts/partials/helpers/vendorLocalCheck.html` 和主题的 `data/vendor.yml`。
 - `config/_default/params.yml`：本站相对 Reimu 默认配置的差异，包括菜单、作者、侧栏、评论和配色；其他设置继承自主题。
-- `content/post/`：博客文章。
+- `content/post/`：博客文章。`_index.md` 用 `build.render: never` 和 `build.list: never` 关闭独立分区列表，文章统一从归档页浏览。保留此文件。
 - `content/about.md`：About 页面。
 - `content/friend.md`：友链页面。
 - `content/archives/_index.md`：归档页元数据。
-- `layouts/partials/sidebar.html`：仅在首页显示分类和标签组件。
+- `layouts/partials/head.html`：页面标题、分享元数据、样式和 favicon。两种图标共用 SVG 内容摘要作为版本号。本地替换图标后若版本号未变，重启 Hugo 预览再核对。
+- `layouts/partials/sidebar.html`：桌面侧栏、文章目录及首页分类和标签。本站覆盖模板已移除未启用的 APlayer 和 Meting 侧栏代码。若以后启用播放器，需对照主题模板恢复相应位置的渲染逻辑。
+- `layouts/partials/mobilebar.html` 和 `static/js/mobile-nav.js`：移动端导航和文章目录。调整目录显示条件时一并检查桌面端。
 - `layouts/partials/sidebar/commonBar.html`：侧栏宣言使用 `sidebar_description`，与网页摘要 `description` 分开。
 - `i18n/zh-CN.yml`：中文文案与页面标题覆盖。
 - `static/css/colin-blog.css`：主要个性化样式。
-- `static/avatar/avatar.jpg`：当前头像。
-- `static/images/banner-colin.jpg`：当前横幅和默认封面。
-- `static/favicon.ico`：浏览器标签页图标。
+- `static/js/page-head.js`：PJAX 导航后同步网页元数据和数学公式样式。
+- `static/js/keyboard-controls.js`：主题切换、代码块和回到顶部的键盘操作。
 - `static/CNAME`：必须保持为 `blog.colinchou.top`。
-- `.github/workflows/deploy.yml`：自动构建并部署到 `gh-pages`。
+- `scripts/check-site.py`：用 Python 3.9+ 校验站内链接、锚点、静态资源、RSS、站点地图和 CNAME，不访问外网。
+- `.github/workflows/deploy.yml`：向 `main` 提交 PR 时构建并检查。推送到 `main` 或在该分支手动触发时，将检查通过的产物发布到 `gh-pages`。
 - `themes/hugo-theme-reimu`：Git submodule，当前基于 Reimu v0.16.1 附近版本。
 
 优先通过站点根目录的配置、`layouts` 覆盖和 `static/css/colin-blog.css` 定制。不要直接修改主题 submodule，除非任务明确要求升级或修复主题本身。
@@ -98,7 +100,7 @@ git submodule update --init --recursive
 启动本地预览：
 
 ```sh
-hugo server --buildDrafts
+HUGO_CACHEDIR=/tmp/colin-blog-hugo-cache hugo server --buildDrafts
 ```
 
 访问：<http://localhost:1313/>。
@@ -107,9 +109,10 @@ hugo server --buildDrafts
 
 ```sh
 HUGO_CACHEDIR=/tmp/colin-blog-hugo-cache hugo --gc --minify --cleanDestinationDir --panicOnWarning
+python3 scripts/check-site.py
 ```
 
-在受限环境里不要直接依赖 Hugo 默认的 `~/Library/Caches`，否则可能遇到缓存目录权限错误。生产构建成功时，当前规模约为 19 个页面和 197 个静态文件；数量会随文章增加而变化。
+在受限环境里使用可写的 Hugo 缓存目录。若通过 `--destination` 指定其他输出目录，将同一路径传给 `python3 scripts/check-site.py`。以本次构建和校验结果为准，页面和文件数量会随内容、挂载规则而变化。
 
 每次涉及页面展示或交互的修改，至少验证：
 
@@ -130,7 +133,7 @@ HUGO_CACHEDIR=/tmp/colin-blog-hugo-cache hugo --gc --minify --cleanDestinationDi
 hugo new content post/article-name.md
 ```
 
-编辑 `content/post/article-name.md`，发布前把 Front Matter 中的 `draft` 改为 `false`，然后：
+编辑 `content/post/article-name.md`，填写 `description` 作为首页摘要和分享描述。修改旧文章时同步更新 `lastmod`。发布前将 Front Matter 中的 `draft` 改为 `false`，完成构建检查后再提交：
 
 ```sh
 git add content/post/article-name.md
@@ -149,19 +152,11 @@ git push origin main
 - 不要提交密钥、令牌或本地环境文件。
 - 以当前 `main` 分支和实际构建结果为准，不依赖本文记录的历史提交号判断功能是否存在。
 
-## 7. 已完成的上线验收
+## 7. 发布后验收
 
-2026-08-13 已完成以下检查：
-
-- `main` 与 `origin/main` 对齐，工作区干净。
-- Hugo 正式构建通过，无站点构建错误。
-- GitHub Actions 最新部署成功。
-- `blog.colinchou.top`、HTTPS 和自定义域名正常。
-- 首页、归档、About、友链、文章页正常。
-- 桌面与 430px 左右移动端布局正常，无横向溢出。
-- PJAX 导航正常。
-- Giscus iframe 正常加载并映射到 GitHub Discussions。
-- 线上浏览器控制台无相关错误或警告。
+- 核对 `main` 与 `origin/main` 的提交，检查工作区，保留用户原有改动。
+- 确认源码提交对应的 `Deploy Hugo site to GitHub Pages` 工作流成功，再检查生成的 `gh-pages` 提交对应的 `pages build and deployment`。
+- 从正式域名通过 HTTPS 检查首页和受影响页面，复查 PJAX 导航、移动端布局及 Giscus。涉及图标时核对 SVG 和 ICO 的版本号、响应状态和实际内容。
 
 ## 8. 后续工作原则
 
