@@ -3,7 +3,7 @@
 {{- $ctx := .ctx -}}
 {{- $params := $ctx.Site.Params -}}
 {{- $banner := $params.banner | relURL -}}
-{{- $cover := $page.Params.cover -}}
+{{- $cover := $page.Params.thumbnail | default $page.Params.cover -}}
 {{- if eq $cover nil -}}
   {{- $cover = $params.banner -}}
 {{- else if or (not $cover) (hasPrefix $cover "rgb") -}}
@@ -56,18 +56,18 @@
             {{- $media := .media -}}
             {{- if reflect.IsSlice .src -}}
               {{- range .src -}}
-                <source media="{{ $media }}" data-srcset="{{ . | relURL }}">
+                <source media="{{ $media }}" srcset="{{ . | relURL }}">
               {{- end -}}
             {{- else -}}
-              <source media="{{ $media }}" data-srcset="{{ .src | relURL }}">
+              <source media="{{ $media }}" srcset="{{ .src | relURL }}">
             {{- end -}}
           {{- end -}}
         {{- end -}}
         <img
-          data-src="{{ $cover }}"
-          data-sizes="auto"
+          src="{{ $cover }}"
+          loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}"
           alt="{{ $page.Title }}"
-          class="lazyload"
+          class="lazyloaded"
         />
       </picture>
     </div>

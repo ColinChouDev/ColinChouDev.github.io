@@ -6,12 +6,13 @@
   {{- $showMenu = $params.sidebar.menu -}}
 {{- end -}}
 <div class="sidebar-author">
-  <img
-    data-src="{{ "avatar/" | relURL }}{{ $params.avatar }}"
-    data-sizes="auto"
-    alt="{{ $params.author }}"
-    class="lazyload"
-  />
+  <picture>
+    {{- with $params.avatar_webp -}}
+      <source type="image/webp" srcset="{{ "avatar/" | relURL }}{{ . }}">
+    {{- end -}}
+    <img src="{{ "avatar/" | relURL }}{{ $params.avatar }}" alt="{{ $params.author }}"
+         width="100" height="100" loading="lazy" class="lazyloaded" />
+  </picture>
   <div class="sidebar-author-name">{{ $params.author }}</div>
   <div class="sidebar-description">{{ $params.sidebar_description }}</div>
 </div>
@@ -21,13 +22,13 @@
     {{- $posts := (where .ctx.Page.Site.RegularPages "Section" "in" $params.mainSections) -}}
     <div class="sidebar-state-number">{{ len $posts }}</div>
   </div>
-  <a class="sidebar-state-category" href="{{ "categories/" | relLangURL }}" aria-label="sidebar-state-category-link">
+  <a class="sidebar-state-category" href="{{ "categories/" | relLangURL }}" aria-label="查看所有分类">
     <div>{{ i18n "sidebar.category" }}</div>
     <div class="sidebar-state-number">
       {{ len .ctx.Site.Taxonomies.categories }}
     </div>
   </a>
-  <a class="sidebar-state-tag" href="{{ "tags/" | relLangURL }}" aria-label="sidebar-state-tag-link">
+  <a class="sidebar-state-tag" href="{{ "tags/" | relLangURL }}" aria-label="查看所有标签">
     <div>{{ i18n "sidebar.tag" }}</div>
     <div class="sidebar-state-number">{{ len .ctx.Site.Taxonomies.tags }}</div>
   </a>

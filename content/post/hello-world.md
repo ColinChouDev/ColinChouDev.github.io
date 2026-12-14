@@ -1,8 +1,9 @@
 ---
 title: "博客开始运行"
-description: "这是博客的第一篇文章，也是 Hugo 与 Reimu 的基础使用说明。"
+description: "第一篇文章，记录我怎么用 Hugo 写草稿、在本地预览，再交给 GitHub Actions 自动发布。"
+thumbnail: "/images/hello-world.svg"
 date: 2026-08-12T00:00:00+08:00
-lastmod: 2026-08-12T00:00:00+08:00
+lastmod: 2026-12-14T00:00:00+08:00
 draft: false
 tags:
   - Hugo
@@ -35,7 +36,8 @@ hugo server --buildDrafts
 ## 正式构建
 
 ```sh
-hugo --gc --minify
+hugo --gc --minify --cleanDestinationDir --panicOnWarning
+python3 scripts/check-site.py
 ```
 
-生成的网站位于 `public` 目录，可以部署到任意静态网站托管平台。
+生成的网站位于 `public` 目录。仓库里的检查脚本会核对站内链接、图片、RSS、站点地图和域名配置。确认通过后，提交文章和用到的图片，推送到 `main` 即可，无需提交 `public`。

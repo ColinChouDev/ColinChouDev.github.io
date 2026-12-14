@@ -1,27 +1,29 @@
 name: Deploy Hugo site to GitHub Pages
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches:
       - main
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Hugo
         uses: peaceiris/actions-hugo@v3
@@ -30,7 +32,36 @@ jobs:
           extended: true
 
       - name: Build site
-        run: hugo --gc --minify --panicOnWarning
+        run: hugo --gc --minify --cleanDestinationDir --panicOnWarning
+
+      - name: Check links, images, feeds and domain
+        run: python3 scripts/check-site.py
+
+      - name: Save validated site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: public/
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out deployment revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download validated site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: public/
 
       - name: Publish gh-pages branch
         uses: peaceiris/actions-gh-pages@v4

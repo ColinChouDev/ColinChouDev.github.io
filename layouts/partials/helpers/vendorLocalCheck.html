@@ -1,0 +1,7 @@
+{{- /* Keep this list aligned with the static files mounted in hugo.toml. */ -}}
+{{- $src := . -}}
+{{- if reflect.IsMap . -}}
+  {{- $src = .src -}}
+{{- end -}}
+{{- $local := "^webcache[|](@fortawesome/fontawesome-free|@reimujs/aos|clipboard|lazysizes|pace-js|pangu|photoswipe|theme-shokax-pjax|busuanzi)@" -}}
+{{- return (or (hasPrefix $src "local|") (gt (len (findRE $local $src)) 0)) -}}

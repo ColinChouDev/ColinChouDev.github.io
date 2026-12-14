@@ -1,0 +1,75 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+{{- partial "head/init.html" . -}}
+{{- $name := .Title -}}
+{{- if eq .Type "archives" -}}
+  {{- $name = i18n "archive_a" -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $name = i18n (cond (eq .Type "tags") "tag" "category") -}}
+{{- end -}}
+{{- $title := cond .IsHome site.Title (printf "%s | %s" $name site.Params.author) -}}
+<title>{{ $title }}</title>
+{{- $description := .Description | default site.Params.description -}}
+{{- $isPost := and .IsPage (in site.Params.mainSections .Type) -}}
+{{- $image := .Params.cover | default .Params.banner | default site.Params.banner -}}
+{{- if hasPrefix $image "rgb" }}{{ $image = site.Params.banner }}{{ end -}}
+{{- $image = $image | absURL -}}
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+<meta name="description" content="{{ $description }}">
+<meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:image" content="{{ $image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $image }}">
+{{- if $isPost -}}
+  {{- $published := .Date.Format "2006-01-02T15:04:05Z07:00" -}}
+  {{- $modified := .Lastmod.Format "2006-01-02T15:04:05Z07:00" -}}
+  {{- $author := .Params.author | default site.Params.author -}}
+  <meta property="article:author" content="{{ $author }}">
+  <meta property="article:published_time" content="{{ $published }}">
+  <meta property="article:modified_time" content="{{ $modified }}">
+  {{- range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end -}}
+  {{- $post := dict "@context" "https://schema.org" "@type" "BlogPosting"
+      "headline" .Title "description" $description "image" $image
+      "url" .Permalink "mainEntityOfPage" .Permalink "inLanguage" .Language.Locale
+      "author" (dict "@type" "Person" "name" $author)
+      "datePublished" $published "dateModified" $modified -}}
+  <script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+{{- end -}}
+{{- with .OutputFormats.Get "rss" }}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}">
+<link rel="preload" href="/fonts/jetbrains-mono/latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{- partialCached "head/analytics.html" . -}}
+{{- partialCached "head/config.html" . -}}
+{{- $css := hugo.Data.vendor.css -}}
+{{- range $css.fontawesome.high_priority -}}
+  {{- partial "helpers/cdnCss.html" (dict "item" . "ctx" $) -}}
+{{- end -}}
+{{- range $css.fontawesome.low_priority -}}
+  {{- partial "helpers/cdnCss.html" (dict "item" . "ctx" $ "async" true) -}}
+{{- end -}}
+{{- if site.Params.preloader.enable -}}
+  {{- partial "helpers/scss.html" (dict "source" "css/loader.scss" "temp" "loader.scss" "target" "css/loader.css" "ctx" .) -}}
+{{- end -}}
+{{- partial "helpers/scss.html" (dict "source" "css/main.scss" "temp" "main.scss" "target" "css/main.css" "ctx" .) -}}
+{{- /* Reimu's bundled PhotoSwipe CSS has different line endings from the CDN. */ -}}
+{{- $photoCSS := index (partial "helpers/vendorCdn.html" (dict "item" $css.photoswipe "ctx" site)) 0 -}}
+{{- partial "helpers/asyncCss.html" (dict "src" $photoCSS) -}}
+{{- if and .Params.math site.Params.math.katex.enable -}}
+  {{- $katex := index (partial "helpers/vendorCdn.html" (dict "item" $css.katex "ctx" site)) 0 -}}
+  <link id="katex-style" rel="stylesheet" href="{{ $katex }}" integrity="{{ $css.katex.integrity }}" crossorigin="anonymous">
+{{- end -}}
+{{- if site.Params.pace.enable -}}
+  {{- partial "helpers/cdnJs.html" (dict "name" "pace" "ctx" . "defer" true) -}}
+{{- end -}}
+{{- if site.Params.animation.enable -}}
+  {{- partial "helpers/cdnCss.html" (dict "name" "aos" "ctx" .) -}}
+{{- end -}}
+<link rel="stylesheet" href="/css/colin-blog.css?v={{ readFile "static/css/colin-blog.css" | sha256 | first 12 }}">

@@ -1,7 +1,6 @@
 baseURL = 'https://blog.colinchou.top/'
 locale = 'zh-CN'
 title = 'Colin Blog'
-theme = 'hugo-theme-reimu'
 
 defaultContentLanguage = 'zh-CN'
 [languages]
@@ -18,3 +17,43 @@ delimiters.inline = [["\\(", "\\)"], ["$", "$"]]
 [markup.highlight]
 guessSyntax = true
 noClasses = false
+
+# Keep Reimu's layouts, assets and data. Publish only the libraries we serve locally.
+[[module.imports]]
+path = "hugo-theme-reimu"
+
+[[module.imports.mounts]]
+source = "archetypes"
+target = "archetypes"
+
+[[module.imports.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.imports.mounts]]
+source = "data"
+target = "data"
+
+[[module.imports.mounts]]
+source = "i18n"
+target = "i18n"
+
+[[module.imports.mounts]]
+source = "layouts"
+target = "layouts"
+
+[[module.imports.mounts]]
+source = "static"
+target = "static"
+files = [
+  "images/taichi.png",
+  "resources/@fortawesome/**/css/*.min.css",
+  "resources/@reimujs/aos@*/**",
+  "resources/clipboard@*/**",
+  "resources/lazysizes@*/**",
+  "resources/pace-js@*/**",
+  "resources/pangu@*/**",
+  "resources/photoswipe@*/**",
+  "resources/theme-shokax-pjax@*/**",
+  "resources/busuanzi@*/**",
+]

@@ -1,7 +1,16 @@
-:root {
-  --colin-night: #0b1020;
-  --colin-blue: #3399ff;
-  --colin-blue-soft: #99ccff;
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono/latin-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono/latin-italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
 }
 
 body {
@@ -170,6 +179,10 @@ body:has(#mobile-nav[open]) {
 .post-wrap {
   box-sizing: border-box;
   border: 1px solid rgba(51, 153, 255, 0.07);
+}
+
+.post-article {
+  text-wrap: balance;
 }
 
 [data-theme="dark"] .post-wrap {

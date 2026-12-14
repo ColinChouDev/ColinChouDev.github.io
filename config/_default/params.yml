@@ -28,7 +28,10 @@ banner_srcset:
   srcset:
     - src: "images/banner-colin-mobile.webp"
       media: "(max-width: 767px)"
+    - src: "images/banner-colin.webp"
+      media: "(min-width: 768px)"
 avatar: "avatar.jpg"
+avatar_webp: "avatar.webp"
 excerpt_link: 阅读全文
 
 footer:
@@ -47,6 +50,7 @@ reimu_cursor:
   enable: false
 icon_font: false
 font:
+  enable: false # Local @font-face declarations replace Google Fonts.
   article:
     - JetBrains Mono
   code:
@@ -68,8 +72,8 @@ preloader:
 firework:
   enable: false
 injector:
-  head_end: '<link rel="stylesheet" href="/css/colin-blog.css">'
   body_end: |
+    <script src="/js/page-head.js" defer></script>
     <script src="/js/mobile-nav.js" defer></script>
     <script src="/js/keyboard-controls.js" defer></script>
 pjax:
